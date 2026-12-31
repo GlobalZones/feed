@@ -1,19 +1,19 @@
-id: 42
+id: 29
 user: eq19
-span: span-23
+span: span-10
 title: eQuantum
 baseurl: /feed
 repository: GlobalZones/feed
-action: GlobalZones/maps/actions/runs/15345767155
+action: GlobalZones/maps/actions/runs/52875433797
 description: ₠Quantum Project
 
-#debug:
-#  dist: false
-#  compress: true
-#  shortcodes: true
+debug:
+  dist: false
+  compress: true
+  shortcodes: true
 
 lsi: false
-incremental: true
+incremental: false
 highlighter: rouge
 plugins_dir: _plugins
 
@@ -24,22 +24,31 @@ kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
 
+mathjax:
+  tex:
+    inlineMath:
+      - ["$", "$"]
+      - ["\\(", "\\)"]
+    displayMath:
+      - ["$$", "$$"]
+      - ["\\[", "\\]"]
+  svg:
+    fontCache: "global"
+
 readme_index:
   with_frontmatter: true
 
 exclude:
   - LICENSE
   - vendor/
-  - action.yml  
+  - action.yml
   - Dockerfile
 
 plugins:
-  - jemoji
   - jekyll-gist
   - jekyll-avatar
   - jekyll-mentions
   - jekyll-paginate
-  - jekyll-coffeescript
   - jekyll-readme-index
   - jekyll-default-layout
   - jekyll-relative-links
@@ -48,6 +57,6 @@ plugins:
   - jekyll-optional-front-matter
 
 track:
-  spin: [3, 2]
+  spin: [2, 2]
   pinned: [maps, feed, lexer, parser, syntax, grammar, rapidjson, ventoy, magisk, duckdb, ci, templates]
   organization: [Chetabahana, FeedMapping, GlobalZones, HybridModels, JunctionTerms, KernelPatterns, MappingSystem, NeuralSystem, ObjectModules, VirtualNetworks, WeakNegative, WeakPositive, ZeroWeak]
