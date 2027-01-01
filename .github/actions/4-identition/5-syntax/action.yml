@@ -50,12 +50,13 @@ runs:
 
         curl -s -H "Authorization: Bearer $GH_TOKEN" \
           "https://api.github.com/repos/$REPO_NAME/actions/runs/$GITHUB_RUN_ID/jobs" > jobs.json
-        job2_status=$(jq -r '.jobs[] | select(any(.labels[]?; contains("macos"))) | .conclusion' jobs.json)
+        job2_conclusion=$(jq -r '.jobs[] | select(any(.labels[]?; contains("macos"))) | .conclusion' jobs.json)
 
         cd "$workspace"
-        if [ "$job2_status" != "cancelled" ]; then
-          find . -mindepth 1 -not -path "./.git/*" -not -name ".git" -delete
-          shopt -s dotglob && rm -rf "$runner_temp"/gh-source/.git && mv -f "$runner_temp"/gh-source/* .
+        if [ "$job2_conclusion" == "success" ]; then
+          rm -rf "$runner_temp"/gh-source/.git
+          rm -f "$runner_temp"/gh-source/_commit.yml
+          shopt -s dotglob && mv -f "$runner_temp"/gh-source/* .
         else
           bash gist.sh "$BASE" "$PWD"
           if [[ "${WIKI}" != "${BASE}" ]]; then
@@ -64,10 +65,12 @@ runs:
         fi
 
         # merge only the portions that we need
-        for d in Gemfile assets _sass _plugins _layouts _includes; do
+        for d in Gemfile assets _sass _drafts _plugins _layouts _includes .gitignore .prettierignore; do
           rm -rf "$d" && mv -f "$runner_temp/gh-base/$d" .
         done
 
+        mkdir -p _data
+        gh variable get ORGS_JSON --repo "$GITHUB_REPOSITORY" > _data/orgs.json
         echo -e "\n$hr\nWORKSPACE\n$hr" && ls -alR .
 
     - name: 💎 Setup Ruby
